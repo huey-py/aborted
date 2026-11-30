@@ -34,3 +34,32 @@ def compute_fare(self, distance_km):
 @abstractmethod
 def describe(self):
     pass
+
+# ===== Tricycle class (Developer B) ===
+# Author/s: Chaspher P. Noro
+class Tricycle(Vehicle):
+    def __init__(self, plate_number, capacity, barangay):
+        super().__init__(plate_number, capacity)
+        self.__barangay = barangay
+
+    def get_barangay(self):
+        return self.__barangay
+
+    def set_barangay(self, barangay):
+        self.__barangay = barangay
+
+    def compute_fare(self, distance_km):
+        if distance_km <= 2:
+            return 20.00
+
+        additional_distance = distance_km - 2
+        fare = 20.00 + (additional_distance * 5.00)
+
+        return round(fare, 2)
+
+    def describe(self):
+        return (
+            f"Tricycle {self.get_plate_number()} | "
+            f"Barangay: {self.__barangay} | "
+            f"Seats: {self.get_capacity()}"
+        )
